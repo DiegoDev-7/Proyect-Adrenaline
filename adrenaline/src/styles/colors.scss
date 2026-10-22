@@ -1,0 +1,19 @@
+// Shared palette for text, surfaces, water effects, and highlights.
+$text-ink: #191312;
+$surface-blush: #fff4ef;
+$surface-rose: #fce6e3;
+$surface-sand: #f9eee5;
+$water-rose: #eeafad;
+$water-sand: #f6d3c4;
+$shine-white: #fff;
+
+// CSS variables expose the palette to global and component styles.
+:root {
+  --color-text: #{$text-ink};
+  --color-surface-blush: #{$surface-blush};
+  --color-surface-rose: #{$surface-rose};
+  --color-surface-sand: #{$surface-sand};
+  --color-water-rose: #{$water-rose};
+  --color-water-sand: #{$water-sand};
+  --color-shine: #{$shine-white};
+}

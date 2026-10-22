@@ -1,0 +1,33 @@
+// Variable Raleway font faces used throughout the application.
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/default/Raleway-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/default/Raleway-Italic-VariableFont_wght.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+// Shared font token for reusable typography styles.
+:root {
+  --font-display: "Raleway", "Segoe UI", sans-serif;
+}
+
+// Reusable mixin for standard display text.
+@mixin display {
+  font-family: var(--font-display);
+  font-kerning: normal;
+}
+
+// Reusable mixin for italic display text.
+@mixin display-italic {
+  @include display;
+  font-style: italic;
+}

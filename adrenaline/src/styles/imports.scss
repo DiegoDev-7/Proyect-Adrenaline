@@ -1,0 +1,5 @@
+// Central entry point for shared, page, and system style modules.
+@forward "./colors";
+@forward "./fonts";
+@forward "./pages";
+@forward "./system";

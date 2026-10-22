@@ -1,0 +1,75 @@
+// Load all application style modules from one central entry point.
+@use "./imports";
+
+// Set rendering defaults and a consistent box model.
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Reset the page frame so app content can occupy the available space.
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+// Apply shared page colors, typography, and interaction defaults.
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-surface-sand);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  line-height: 1.5;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Keep controls consistent with the active application typography.
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+// Disable unintended dragging for common visual and interactive elements.
+img,
+svg,
+canvas,
+video,
+iframe,
+button,
+input,
+textarea,
+select {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+// Prevent highlighted text from disrupting the loader presentation.
+::selection {
+  background: transparent;
+}
+
+// Keep interface text from being selected during interaction.
+button,
+input,
+textarea,
+select,
+span,
+label,
+strong {
+  user-select: none;
+}
