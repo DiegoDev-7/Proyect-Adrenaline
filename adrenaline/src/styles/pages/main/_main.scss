@@ -1,1 +1,36 @@
-// Main page styles.
+@use "../../colors" as colors;
+
+// Main content area uses the loader's soft pastel palette but keeps a cleaner panel layout.
+.main-shell {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 16% 20%, rgba(colors.$shine-white, 0.9), transparent 30%),
+    radial-gradient(ellipse at 82% 76%, rgba(colors.$water-rose, 0.32), transparent 34%),
+    linear-gradient(
+      135deg,
+      rgba(colors.$surface-blush, 0.9) 0%,
+      rgba(colors.$surface-rose, 0.76) 52%,
+      rgba(colors.$surface-sand, 0.9) 100%
+    );
+}
+
+@media (max-width: 600px) {
+  .main-panel {
+    width: calc(100% - 1rem);
+    height: calc(100% - 1rem);
+    border-radius: 1rem;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .main-panel {
+    height: calc(100% - 0.8rem);
+  }
+}

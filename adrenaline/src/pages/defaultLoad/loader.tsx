@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import FallingFlowers from "../components/FallingFlowers"
 
 const titles = ["Adrenalina" ,"Adrenaline", "アドレナリン"]
 const activeDuration = 2450
@@ -28,6 +29,8 @@ function Loader() {
 
   return (
     <main className="loader">
+      
+      <FallingFlowers />
 
       <div className="box_loader_text" aria-live="polite" aria-atomic="true">
         

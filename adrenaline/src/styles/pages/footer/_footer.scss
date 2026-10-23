@@ -1,1 +1,49 @@
-// Footer page styles.
+// Compact legal footer with two centered information lines.
+.footer-shell {
+  z-index: 10;
+  bottom: 0;
+  display: flex;
+  flex: 0 0 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 228, 215, 0.982) 0%,
+      rgba(247, 201, 196, 0.955) 52%,
+      rgba(255, 234, 231, 0.955) 100%
+    );
+  border-top: 1px solid rgba(25, 19, 18, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.footer-terms,
+.footer-copyright {
+  margin: 0;
+  font-size: 0.68rem;
+}
+
+.footer-terms {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(25, 19, 18, 0.8);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 180ms ease, text-shadow 180ms ease, opacity 180ms ease;
+}
+
+.footer-terms:hover,
+.footer-terms:focus-visible {
+  color: rgba(25, 19, 18, 0.96);
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+  text-shadow: 0 0 0.45rem rgba(255, 255, 255, 0.72);
+}
+
+.footer-copyright {
+  font-size: 0.62rem;
+}

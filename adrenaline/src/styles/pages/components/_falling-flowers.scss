@@ -1,0 +1,170 @@
+// Decorative flower layer that falls from the upper-right area of the loader.
+.falling-flowers {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// Each asset gets an independent path, rotation, speed, and start delay.
+.falling-flower {
+  position: absolute;
+  top: -14%;
+  display: block;
+  width: clamp(2.5rem, 5vw, 4.5rem);
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 0.35rem 0.8rem rgb(118 68 72 / 12%));
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+
+  &--flower-one {
+    right: 5%;
+    animation-name: flower-fall-diagonal;
+    animation-duration: 9s;
+  }
+
+  &--flower-two {
+    right: 17%;
+    animation-name: flower-fall-straight;
+    animation-duration: 12s;
+  }
+
+  &--flower-three {
+    right: -1%;
+    animation-name: flower-fall-short-diagonal;
+    animation-duration: 10s;
+  }
+
+  &--leaves-rose {
+    right: 27%;
+    animation-name: flower-fall-drift;
+    animation-duration: 14s;
+  }
+
+  // Offset active animations so no flower waits at a fixed starting point.
+  &:nth-child(1) { right: 3%; animation-delay: -2s; }
+  &:nth-child(2) { right: 14%; animation-delay: -7s; animation-duration: 11s; }
+  &:nth-child(3) { right: 25%; animation-delay: -4s; animation-duration: 8s; }
+  &:nth-child(4) { right: 8%; animation-delay: -10s; animation-duration: 12s; }
+  &:nth-child(5) { right: 19%; animation-delay: -5s; animation-duration: 9s; }
+  &:nth-child(6) { right: 30%; animation-delay: -12s; animation-duration: 15s; }
+  &:nth-child(7) { right: 5%; animation-delay: -6s; animation-duration: 10s; }
+  &:nth-child(8) { right: 16%; animation-delay: -9s; animation-duration: 13s; }
+  &:nth-child(9) { right: 27%; animation-delay: -3s; animation-duration: 9s; }
+  &:nth-child(10) { right: 10%; animation-delay: -11s; animation-duration: 16s; }
+  &:nth-child(11) { right: 21%; animation-delay: -8s; animation-duration: 12s; }
+  &:nth-child(12) { right: 32%; animation-delay: -13s; animation-duration: 14s; }
+  &:nth-child(13) { right: 7%; animation-delay: -5s; animation-duration: 11s; }
+  &:nth-child(14) { right: 18%; animation-delay: -10s; animation-duration: 15s; }
+  &:nth-child(15) { right: 29%; animation-delay: -7s; animation-duration: 10s; }
+}
+
+
+/* 
+==================
+    Animations
+==================
+*/
+// Keeps the flower on one straight diagonal while it rotates.
+@keyframes flower-fall-diagonal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(-20deg) scale(0.75);
+  }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  90% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-43vw, 68vh, 0) rotate(245deg) scale(0.82);
+  }
+}
+
+// Drops the flower vertically without changing its travel direction.
+@keyframes flower-fall-straight {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(18deg) scale(0.8);
+  }
+
+  14% {
+    opacity: 0.82;
+  }
+
+  88% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 71vh, 0) rotate(330deg) scale(0.85);
+  }
+}
+
+// Follows a shorter straight diagonal while continuing to rotate.
+@keyframes flower-fall-short-diagonal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate(-35deg) scale(0.72);
+  }
+
+  15% {
+    opacity: 0.88;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-25vw, 73vh, 0) rotate(355deg) scale(0.78);
+  }
+}
+
+// Sends the leaf along a steady diagonal without wind-driven turns.
+@keyframes flower-fall-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(30deg) scale(0.7);
+  }
+
+  16% {
+    opacity: 0.8;
+  }
+
+  88% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-21vw, 70vh, 0) rotate(-270deg) scale(0.7);
+  }
+}
+
+// Keep flowers smaller and their sideways drift shorter on phones.
+@media (max-width: 600px) {
+  .falling-flower {
+    width: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+// Avoid continuous decorative motion when reduced motion is preferred.
+@media (prefers-reduced-motion: reduce) {
+  .falling-flowers {
+    display: none;
+  }
+}

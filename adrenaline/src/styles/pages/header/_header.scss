@@ -1,1 +1,36 @@
-// Header page styles.
+// Header with a softened loader-like background and centered brand image.
+.header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 244, 239, 0.82) 0%,
+      rgba(252, 230, 227, 0.72) 52%,
+      rgba(249, 238, 229, 0.76) 100%
+    );
+  border-bottom: 1px solid rgba(25, 19, 18, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.header-brand__image {
+  display: block;
+  max-height: 34px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0.3rem 0.6rem rgba(56, 33, 31, 0.12));
+}
