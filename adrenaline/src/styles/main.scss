@@ -22,18 +22,42 @@ body,
   margin: 0;
 }
 
+html {
+  scrollbar-color: var(--color-water-rose) var(--color-surface-blush);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 0.75rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-blush);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 0.2rem solid var(--color-surface-blush);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-water-sand), var(--color-water-rose));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-water-rose);
+}
+
 .app-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 // Apply shared page colors, typography, and interaction defaults.
 body {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--color-surface-sand);
   color: var(--color-text);
   font-family: var(--font-display);

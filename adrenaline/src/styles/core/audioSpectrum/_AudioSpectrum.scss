@@ -1,0 +1,35 @@
+@use "../../colors.scss" as colors;
+
+.box-spectrum {
+  width: min(80vw, 1.5rem);
+  height: clamp(5rem, 40vh, 10rem);
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: colors.$text-ink;
+  margin: 0 15px;
+}
+
+.filled-spectrum {
+  width: 100%;
+  height: 10%;
+  transform: scaleY(1);
+  transform-origin: bottom;
+  border-radius: 25px;
+  background-color: colors.$surface-rose;
+  box-shadow: 0 0 0.8rem rgba(colors.$shine-white, 0.14), inset 0 1px 0 rgba(colors.$shine-white, 0.7);
+  transition:
+    height 120ms ease-in-out,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.filled-spectrum.is-active {
+  height: 100%;
+  background-color: colors.$shine-white;
+  box-shadow:
+    0 0 1rem rgba(colors.$shine-white, 0.6),
+    0 0 2rem rgba(colors.$water-rose, 0.75),
+    inset 0 1px 0 rgba(colors.$shine-white, 0.9);
+}

@@ -1,4 +1,4 @@
-import catAnimal from "../../assets/catAnimal.png"
+import catAnimal from "../../assets/image/catAnimalBlack.png"
 
 function Header() {
   return (

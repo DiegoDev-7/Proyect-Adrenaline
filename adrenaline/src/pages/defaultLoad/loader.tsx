@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import FallingFlowers from "../components/FallingFlowers"
 
-const titles = ["Adrenalina" ,"Adrenaline", "アドレナリン"]
+const titles = ["Adrenaline", "アドレナリン"]
 const activeDuration = 2450
 const transitionDuration = 1200
 

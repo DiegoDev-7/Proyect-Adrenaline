@@ -1,7 +1,7 @@
-import flowerOne from "../../assets/flowerOne.png"
-import flowerTwo from "../../assets/FlowerTwo.png"
-import flowerThree from "../../assets/FlowerThree.png"
-import leavesRose from "../../assets/LeavesRose.png"
+import flowerOne from "../../assets/image/flowerOne.png"
+import flowerTwo from "../../assets/image/FlowerTwo.png"
+import flowerThree from "../../assets/image/FlowerThree.png"
+import leavesRose from "../../assets/image/LeavesRose.png"
 
 
 // Images

@@ -1,0 +1,64 @@
+@use "../../colors" as colors;
+
+.main-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-areas:
+    "song"
+    "spectrum";
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  row-gap: clamp(1.5rem, 4vh, 3rem);
+  width: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 2rem 2rem 1.5rem;
+  isolation: isolate;
+}
+
+.song-picker {
+  grid-area: song;
+  justify-self: center;
+}
+
+.background-spectrum {
+  grid-area: spectrum;
+  justify-self: center;
+}
+
+.player-error {
+  position: absolute;
+  grid-area: spectrum;
+  top: 107%;
+  left: 50%;
+  z-index: 3;
+  display: block;
+  width: max-content;
+  max-width: min(70vw, 18rem);
+  margin: 0.5rem 0 0;
+  color: rgba(colors.$text-ink, 0.74);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    row-gap: 1.25rem;
+    padding: 4.5rem 0.75rem 1rem;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .main-content {
+    padding-top: 3.5rem;
+  }
+}
