@@ -1,12 +1,21 @@
-import BackgroundSpectrum from "../background/backgroundSpectrum"
+// Hooks
+import { useAudioPlayer } from "../hooks/useAudioPlayer"
+import { useKeyboardControls } from "../hooks/useKeyboardControls"
+
+// Components
 import SongPicker from "../components/SongPicker"
 import VolumeControl from "../components/VolumeControl"
 import VolumeControlKeys from "../components/VolumeControlKeys"
-import { useAudioPlayer } from "../hooks/useAudioPlayer"
-import { useKeyboardControls } from "../hooks/useKeyboardControls"
+
+// System Core
+import BackgroundSpectrum from "../background/backgroundSpectrum"
 import KeyboardControls from "../keyboard/KeyboardControls"
+
+// Types
 import { songs } from "../types/songs"
 
+
+// Audio component
 function AudioPlayer() {
   const keyboard = useKeyboardControls()
   const {
@@ -27,6 +36,7 @@ function AudioPlayer() {
 
   return (
     <>
+      {/* Catch audio */}
       <audio
         ref={audioRef}
         src={songs[selectedSong].src}
@@ -37,6 +47,8 @@ function AudioPlayer() {
       />
 
       <section className="main-content" aria-label="Audio player">
+
+        {/* Select song */}
         <SongPicker
           songs={songs}
           selectedSong={selectedSong}
@@ -44,20 +56,24 @@ function AudioPlayer() {
           onSelectSong={(index) => void playSong(index)}
         />
 
+        {/* Spectrum */}
         <BackgroundSpectrum activeKeys={keyboard.pressedKeys} />
 
+        {/* Get Error if we don't get a song or if we need click to times to play song */}
         {playbackError && (
           <p className="player-error" role="alert">
             {playbackError}
           </p>
         )}
 
+        {/* Keyboard keys */}
         <KeyboardControls
           keys={keyboard.keys}
           playKey={keyboard.playKey}
           pressedKeys={keyboard.pressedKeys}
         />
 
+        {/* Volume songs */}
         <VolumeControl
           volume={volume}
           isMuted={isMuted}
@@ -68,10 +84,12 @@ function AudioPlayer() {
           onPlayPauseToggle={togglePlayPause}
         />
 
+        {/* Volume keys */}
         <VolumeControlKeys
           volume={keyboard.volume}
           onVolumeChange={keyboard.changeVolume}
         />
+
       </section>
     </>
   )

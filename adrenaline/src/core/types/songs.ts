@@ -1,7 +1,9 @@
+// Images
 import killHim from "../../assets/image/killHim.png"
 import radioCover from "../../assets/image/0kxJA.png"
 import shakeThat from "../../assets/image/shakeThat.jpg"
 import theDifference from "../../assets/image/theDifference.png"
+
 
 export type Song = {
   title: string
@@ -9,6 +11,8 @@ export type Song = {
   cover: string
 }
 
+
+// Structure
 export const songs: Song[] = [
   {
     title: "Kill You",

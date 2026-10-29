@@ -1,7 +1,11 @@
+// Types
 import type { AudioSpectrumProps } from "../types/audioSprectrumProps"
 
+
+// Keys
 const spectrumKeys = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ñ"] as const
 
+// Audio spectrum component
 function AudioSpectrum({ count = 10, activeKeys = [] }: AudioSpectrumProps) {
   return (
     <>

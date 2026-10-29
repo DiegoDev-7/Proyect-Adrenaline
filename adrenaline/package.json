@@ -1,7 +1,7 @@
 {
   "name": "adrenaline",
   "private": true,
-  "version": "0.3",
+  "version": "0.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,6 +23,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
+    "react-router-dom": "^7.18.5",
     "sass": "^1.106.1",
     "sass-embedded": "^1.106.1",
     "typescript": "~6.0.3",

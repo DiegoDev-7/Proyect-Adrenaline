@@ -1,9 +1,11 @@
+// System Core
 import AudioSpectrum from "../audioSpectrum/audioSpectrum"
 
-type BackgroundSpectrumProps = {
-  activeKeys: readonly string[]
-}
+// Types
+import type { BackgroundSpectrumProps } from "../types/backgroundProps"
 
+
+// Spectrum background component
 function BackgroundSpectrum({ activeKeys }: BackgroundSpectrumProps) {
   return (
     <div className="background-spectrum" aria-hidden="true">

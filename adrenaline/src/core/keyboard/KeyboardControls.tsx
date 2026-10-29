@@ -1,16 +1,16 @@
+// React CSS
 import type { CSSProperties } from "react"
-import type { KeyboardKey } from "../hooks/useKeyboardControls"
 
-type KeyboardControlsProps = {
-  keys: readonly KeyboardKey[]
-  playKey: (key: KeyboardKey) => void
-  pressedKeys: KeyboardKey[]
-}
+// Types
+import type { KeyboardControlsProps } from "../types/keyboardControlsProps"
 
+
+// Component Keyboard controlls
 function KeyboardControls({ keys, playKey, pressedKeys }: KeyboardControlsProps) {
 
   return (
     <div className="keyboard-panel" aria-label="Keyboard">
+
       {keys.map((key, index) => {
         const isActive = pressedKeys.includes(key)
         const style = {
@@ -33,6 +33,7 @@ function KeyboardControls({ keys, playKey, pressedKeys }: KeyboardControlsProps)
           </button>
         )
       })}
+
     </div>
   )
 }

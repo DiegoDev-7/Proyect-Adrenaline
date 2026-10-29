@@ -1,12 +1,13 @@
-type VolumeControlKeysProps = {
-  volume: number
-  onVolumeChange: (volume: number) => void
-}
+// Types
+import type { VolumeControlKeysProps } from "../types/voluemeControlKeysProps"
 
+
+// Volume control keyboard keys
 function VolumeControlKeys({
   volume,
   onVolumeChange,
 }: VolumeControlKeysProps) {
+
   return (
     <div className="keyboard-volume-control" aria-label="Keyboard sounds volume">
       <input

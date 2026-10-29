@@ -1,6 +1,11 @@
+// Hooks
 import { useEffect, useState } from "react"
+
+// Components
 import FallingFlowers from "../components/FallingFlowers"
 
+
+// Configuration of names with delay
 const titles = ["Adrenaline", "アドレナリン"]
 const activeDuration = 2450
 const transitionDuration = 1200
@@ -30,8 +35,11 @@ function Loader() {
   return (
     <main className="loader">
       
+      {/* Falling flowers */}
       <FallingFlowers />
 
+
+      {/* On-screen charge indicator */}
       <div className="box_loader_text" aria-live="polite" aria-atomic="true">
         
         <span

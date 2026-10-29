@@ -1,0 +1,214 @@
+@use "../../colors" as colors;
+
+.go-core {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(colors.$shine-white, 0.94), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(colors.$water-rose, 0.34), transparent 36%),
+    linear-gradient(
+      135deg,
+      colors.$surface-blush 0%,
+      colors.$surface-rose 52%,
+      colors.$surface-sand 100%
+    );
+  color: colors.$text-ink;
+}
+
+.go-core::before,
+.go-core::after {
+  position: absolute;
+  width: clamp(14rem, 32vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(colors.$shine-white, 0.48);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.go-core::before {
+  top: -12rem;
+  left: -9rem;
+  box-shadow:
+    0 0 0 2rem rgba(colors.$shine-white, 0.08),
+    0 0 0 4rem rgba(colors.$water-sand, 0.08);
+}
+
+.go-core::after {
+  right: -12rem;
+  bottom: -16rem;
+  width: clamp(20rem, 42vw, 38rem);
+  border-color: rgba(colors.$water-rose, 0.24);
+  box-shadow: 0 0 0 2.5rem rgba(colors.$water-rose, 0.08);
+}
+
+.go-core__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 38rem);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  border: 1px solid rgba(colors.$shine-white, 0.8);
+  border-radius: clamp(1.5rem, 4vw, 2.25rem);
+  background: linear-gradient(
+    145deg,
+    rgba(colors.$shine-white, 0.82),
+    rgba(colors.$surface-blush, 0.74) 55%,
+    rgba(colors.$surface-sand, 0.82)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(colors.$shine-white, 0.92),
+    0 1.5rem 4rem rgba(117, 78, 65, 0.16);
+  backdrop-filter: blur(18px);
+  animation: go-core-enter 500ms ease-out both;
+}
+
+.go-core__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  color: rgba(colors.$text-ink, 0.78);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.go-core__brand img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.go-core__eyebrow {
+  margin-bottom: 0.55rem;
+  color: #a45e61;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.go-core__title {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.35rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.go-core__intro {
+  max-width: 34rem;
+  margin: 1rem 0 1.75rem;
+  color: rgba(colors.$text-ink, 0.72);
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  line-height: 1.65;
+}
+
+.go-core__terms {
+  padding: 1rem;
+  border: 1px solid rgba(colors.$water-rose, 0.32);
+  border-radius: 1.1rem;
+  background: rgba(colors.$shine-white, 0.48);
+}
+
+.go-core__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: rgba(colors.$text-ink, 0.86);
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.go-core__consent input {
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.15rem 0 0;
+  accent-color: #b66f70;
+  cursor: pointer;
+}
+
+.go-core__consent strong {
+  color: colors.$text-ink;
+}
+
+.go-core__error {
+  margin: 0.8rem 0 0;
+  color: #a12e38;
+  font-size: 0.82rem;
+}
+
+.go-core__link {
+  display: inline;
+  margin: 0 0.2rem;
+  padding: 0.08rem 0.35rem;
+  border: 1px solid rgba(colors.$water-rose, 0.35);
+  border-radius: 0.4rem;
+  background: rgba(colors.$shine-white, 0.5);
+  color: #914f53;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.go-core__link:hover,
+.go-core__link:focus-visible {
+  outline: 2px solid rgba(colors.$water-rose, 0.7);
+  outline-offset: 3px;
+  background: #a45e61;
+  box-shadow: 0 0.45rem 1rem rgba(164, 94, 97, 0.22);
+  color: colors.$shine-white;
+  transform: translateY(-1px);
+}
+
+@keyframes go-core-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .go-core {
+    padding: 1rem;
+  }
+
+  .go-core__card {
+    padding: 1.5rem;
+  }
+
+  .go-core__brand {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .go-core__card {
+    animation: none;
+  }
+
+  .go-core__link {
+    transition: none;
+  }
+}

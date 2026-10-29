@@ -1,4 +1,6 @@
+// Types
 import type { Song } from "../types/songs"
+
 
 export type SongPickerProps = {
   songs: Song[]

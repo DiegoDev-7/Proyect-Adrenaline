@@ -1,8 +1,14 @@
+// Hooks
 import { useCallback, useEffect, useRef, useState } from "react"
 
+
+// Keys
 const keyMap = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ñ"] as const
+
+// Type
 export type KeyboardKey = (typeof keyMap)[number]
 
+// Songs
 const keySounds: Record<KeyboardKey, string> = {
   A: new URL("../../assets/audio/A/A1.mp3", import.meta.url).href,
   S: new URL("../../assets/audio/A/A2.mp3", import.meta.url).href,
@@ -16,6 +22,7 @@ const keySounds: Record<KeyboardKey, string> = {
   Ñ: new URL("../../assets/audio/A/A10.mp3", import.meta.url).href,
 }
 
+// Physical Keyboard
 const physicalKeyMap: Record<string, KeyboardKey> = {
   a: "A",
   s: "S",
@@ -30,13 +37,29 @@ const physicalKeyMap: Record<string, KeyboardKey> = {
   n: "Ñ",
 }
 
+
+/**
+ * Custom hook for handling physical keyboard input and playing
+ * the corresponding keyboard sounds.
+**/
 export function useKeyboardControls() {
+  // List of currently pressed keyboard keys
   const [pressedKeys, setPressedKeys] = useState<KeyboardKey[]>([])
+
+  // Current volume level for keyboard sounds
   const [volume, setVolume] = useState(0.1)
+
+  // Track pressed keys without triggering unnecessary re-renders
   const pressedKeysRef = useRef(new Set<KeyboardKey>())
+
+  // Store audio elements associated with each keyboard key
   const audioByKeyRef = useRef(new Map<KeyboardKey, HTMLAudioElement>())
+
+  // Keep the latest volume value accessible to event handlers
   const volumeRef = useRef(0.1)
 
+
+  // Update the volume of all keyboard sounds
   const changeVolume = useCallback((nextVolume: number) => {
     volumeRef.current = nextVolume
     setVolume(nextVolume)
@@ -46,6 +69,8 @@ export function useKeyboardControls() {
     })
   }, [])
 
+
+  // Play the sound associated with a keyboard key
   const playKey = useCallback((key: KeyboardKey) => {
     const audio = audioByKeyRef.current.get(key)
 
@@ -57,9 +82,12 @@ export function useKeyboardControls() {
     })
   }, [])
 
+
+  // Initialize keyboard sounds and register global keyboard event listeners
   useEffect(() => {
     const audioByKey = new Map<KeyboardKey, HTMLAudioElement>()
 
+    // Create and configure an audio element for each mapped key
     for (const key of keyMap) {
       const audio = new Audio(keySounds[key])
       audio.preload = "auto"
@@ -69,6 +97,7 @@ export function useKeyboardControls() {
 
     audioByKeyRef.current = audioByKey
 
+    // Handle key presses and prevent repeated triggers while a key is held
     const handleKeyDown = (event: KeyboardEvent) => {
       const mappedKey = physicalKeyMap[event.key.toLowerCase()]
 
@@ -79,6 +108,7 @@ export function useKeyboardControls() {
       playKey(mappedKey)
     }
 
+    // Handle key releases and update the list of pressed keys
     const handleKeyUp = (event: KeyboardEvent) => {
       const mappedKey = physicalKeyMap[event.key.toLowerCase()]
 
@@ -88,15 +118,19 @@ export function useKeyboardControls() {
       setPressedKeys((previous) => previous.filter((key) => key !== mappedKey))
     }
 
+    // Reset pressed keys when the browser window loses focus
     const handleBlur = () => {
       pressedKeysRef.current.clear()
       setPressedKeys([])
     }
 
+
+    // Register keyboard and window focus event listeners
     window.addEventListener("keydown", handleKeyDown)
     window.addEventListener("keyup", handleKeyUp)
     window.addEventListener("blur", handleBlur)
 
+    // Remove event listeners and release audio resources during cleanup
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
       window.removeEventListener("keyup", handleKeyUp)
@@ -106,6 +140,7 @@ export function useKeyboardControls() {
     }
   }, [playKey])
 
+  // Expose keyboard controls and state to the consuming component
   return {
     keys: keyMap,
     pressedKeys,
