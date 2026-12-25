@@ -4,12 +4,8 @@ import radioCover from "../../assets/image/0kxJA.png"
 import shakeThat from "../../assets/image/shakeThat.jpg"
 import theDifference from "../../assets/image/theDifference.png"
 
-
-export type Song = {
-  title: string
-  src: string
-  cover: string
-}
+// Types
+import type { Song } from "./types/songsProps"
 
 
 // Structure

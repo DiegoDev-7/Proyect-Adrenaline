@@ -1,5 +1,5 @@
 // Types
-import type { AudioSpectrumProps } from "../types/audioSprectrumProps"
+import type { AudioSpectrumProps } from "./types/audioSpectrumProps"
 
 
 // Keys

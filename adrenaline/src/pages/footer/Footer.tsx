@@ -1,15 +1,15 @@
-// React
-import { Link } from "react-router-dom";
+// Types
+import { type FooterProps } from "./types/footerProps"
 
 
 // Footer component
-function Footer() {
+function Footer({ onOpenTerms }: FooterProps) {
   return (
     <footer className="footer-shell">
 
-      <Link to="/" className="footer-terms" aria-label="Terms and conditions">
+      <button type="button" onClick={onOpenTerms} className="footer-terms">
         Terms and conditions
-      </Link>
+      </button>
 
       <small className="footer-copyright">
         © {new Date().getFullYear()} Adrenaline. All rights reserved.

@@ -1,5 +1,4 @@
-// Types
-import type { Song } from "../types/songs"
+import type { Song } from "../../audioPlayer/types/songsProps"
 
 
 export type SongPickerProps = {

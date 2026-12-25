@@ -8,7 +8,7 @@ import { useEffect, useState } from "react"
 import catLogo from "../../assets/image/catAnimalBlack.png"
 
 // Types
-import type { GoCoreProps } from "../types/goCore"
+import type { GoCoreProps } from "./types/goCore"
 
 
 

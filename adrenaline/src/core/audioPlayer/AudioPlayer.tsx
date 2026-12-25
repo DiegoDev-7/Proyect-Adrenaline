@@ -4,6 +4,7 @@ import { useKeyboardControls } from "../hooks/useKeyboardControls"
 
 // Components
 import SongPicker from "../components/SongPicker"
+import SelectedSong from "../components/SelectedSong"
 import VolumeControl from "../components/VolumeControl"
 import VolumeControlKeys from "../components/VolumeControlKeys"
 
@@ -12,7 +13,7 @@ import BackgroundSpectrum from "../background/backgroundSpectrum"
 import KeyboardControls from "../keyboard/KeyboardControls"
 
 // Types
-import { songs } from "../types/songs"
+import { songs } from "./songs"
 
 
 // Audio component
@@ -47,6 +48,12 @@ function AudioPlayer() {
       />
 
       <section className="main-content" aria-label="Audio player">
+
+        {/* Select keyboard sound bank */}
+        <SelectedSong
+          selectedBank={keyboard.selectedSoundBank}
+          onBankChange={keyboard.changeSoundBank}
+        />
 
         {/* Select song */}
         <SongPicker

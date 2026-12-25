@@ -2,7 +2,7 @@
 import catLogo from "../../assets/image/catAnimalBlack.png"
 
 // Types
-import { legalContent, type LegalPageProps } from "../types/legalProps"
+import { legalContent, type LegalPageProps } from "./types/legalProps"
 
 
 // Component legal

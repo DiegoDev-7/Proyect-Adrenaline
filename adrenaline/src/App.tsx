@@ -8,7 +8,10 @@ import Main from "./pages/main/main"
 import GoCore from "./pages/goCore/goCore"
 import Loader from "./pages/defaultLoad/loader"
 import LegalPage from "./pages/legal/LegalPage"
-import { type LegalPageType } from "./pages/types/legalProps"
+import Terms from "./pages/Terms/Terms"
+
+// Types
+import { type LegalPageType } from "./pages/legal/types/legalProps"
 
 
 // Key to save terms
@@ -42,6 +45,7 @@ function App() {
   const [termsAcceptance, setTermsAcceptance] = useState(readTermsAcceptance)
   const [isLoading, setIsLoading] = useState(true)
   const [legalView, setLegalView] = useState<LegalPageType | null>(null)
+  const [isTermsOpen, setIsTermsOpen] = useState(false)
 
 
   // Timer to show the next component
@@ -74,6 +78,15 @@ function App() {
     }
   }
 
+  const openLegal = (type: LegalPageType) => {
+    if (type === "conditions") {
+      setIsTermsOpen(true)
+      return
+    }
+
+    setLegalView(type)
+  }
+
 
   // Component Loader
   if (isLoading) {
@@ -82,6 +95,10 @@ function App() {
         <Loader />
       </div>
     )
+  }
+
+  if (isTermsOpen) {
+    return <Terms onBack={() => setIsTermsOpen(false)} />
   }
 
 
@@ -97,7 +114,7 @@ function App() {
       <GoCore
         storageError={termsAcceptance.storageError}
         onAccept={acceptTerms}
-        onOpenLegal={(type) => setLegalView(type)}
+        onOpenLegal={openLegal}
       />
     )
   }
@@ -109,7 +126,7 @@ function App() {
 
       <Main />
 
-      <Footer />
+      <Footer onOpenTerms={() => setIsTermsOpen(true)} />
 
     </div>
   )

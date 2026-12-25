@@ -2,7 +2,7 @@
 import AudioSpectrum from "../audioSpectrum/audioSpectrum"
 
 // Types
-import type { BackgroundSpectrumProps } from "../types/backgroundProps"
+import type { BackgroundSpectrumProps } from "./types/backgroundProps"
 
 
 // Spectrum background component

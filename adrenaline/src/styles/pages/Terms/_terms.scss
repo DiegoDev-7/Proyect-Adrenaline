@@ -1,0 +1,93 @@
+@use "../../colors" as colors;
+
+.terms-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1rem, 4vw, 3rem);
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(colors.$shine-white, 0.94), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(colors.$water-rose, 0.34), transparent 36%),
+    linear-gradient(135deg, colors.$surface-blush, colors.$surface-rose 52%, colors.$surface-sand);
+  color: colors.$text-ink;
+}
+
+.terms-page__card {
+  width: min(100%, 48rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  border: 1px solid rgba(colors.$shine-white, 0.8);
+  border-radius: clamp(1.5rem, 4vw, 2.25rem);
+  background: rgba(colors.$shine-white, 0.78);
+  box-shadow: 0 1.5rem 4rem rgba(117, 78, 65, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.terms-page__eyebrow {
+  margin: 0 0 0.5rem;
+  color: #a45e61;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.terms-page__title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.terms-page__intro {
+  margin: 1rem 0 1.75rem;
+  color: rgba(colors.$text-ink, 0.76);
+  line-height: 1.7;
+}
+
+.terms-page__section {
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(colors.$water-rose, 0.35);
+}
+
+.terms-page__section h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.terms-page__section p {
+  margin: 0;
+  color: rgba(colors.$text-ink, 0.76);
+  line-height: 1.7;
+}
+
+.terms-page__section p + p {
+  margin-top: 0.75rem;
+}
+
+.terms-page__back {
+  min-width: 7rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid #a45e61;
+  border-radius: 0.85rem;
+  background: linear-gradient(110deg, #a45e61, #c17a78);
+  color: colors.$shine-white;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.terms-page__back:focus-visible {
+  outline: 2px solid rgba(colors.$water-rose, 0.7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .terms-page__card {
+    max-height: calc(100dvh - 2rem);
+    padding: 1.5rem;
+  }
+}

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
 // Types
-import { songs } from "../types/songs"
+import { songs } from "../audioPlayer/songs"
 
 
 // Hook audio player for the songs

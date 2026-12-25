@@ -1,5 +1,5 @@
 // Types
-import type { VolumeControlProps } from "../types/volumeControlProps"
+import type { VolumeControlProps } from "./types/volumeControlProps"
 
 
 // Component volume

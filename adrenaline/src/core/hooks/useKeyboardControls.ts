@@ -1,28 +1,129 @@
+/**
+ * Keyboard controls and audio state for the drum-pad interface.
+ *
+ * Maps physical keys to preloaded sound elements, and persists the selected
+ * sound bank in localStorage.
+ */
+
 // Hooks
 import { useCallback, useEffect, useRef, useState } from "react"
 
+// Types
+import { keyboardKeys as keyMap, soundBankFiles } from "./types/useKeyboardControls.types"
+import type { KeyboardKey, SoundBank, SoundSelection } from "./types/useKeyboardControls.types"
 
-// Keys
-const keyMap = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ñ"] as const
 
-// Type
-export type KeyboardKey = (typeof keyMap)[number]
-
-// Songs
-const keySounds: Record<KeyboardKey, string> = {
-  A: new URL("../../assets/audio/A/A1.mp3", import.meta.url).href,
-  S: new URL("../../assets/audio/A/A2.mp3", import.meta.url).href,
-  D: new URL("../../assets/audio/A/A3.mp3", import.meta.url).href,
-  F: new URL("../../assets/audio/A/A4.mp3", import.meta.url).href,
-  G: new URL("../../assets/audio/A/A5.mp3", import.meta.url).href,
-  H: new URL("../../assets/audio/A/A6.mp3", import.meta.url).href,
-  J: new URL("../../assets/audio/A/A7.mp3", import.meta.url).href,
-  K: new URL("../../assets/audio/A/A8.mp3", import.meta.url).href,
-  L: new URL("../../assets/audio/A/A9.mp3", import.meta.url).href,
-  Ñ: new URL("../../assets/audio/A/A10.mp3", import.meta.url).href,
+// Default mapping used when no saved selection exists for a key.
+const defaultSoundSelections: Record<KeyboardKey, SoundSelection> = {
+  A: "A/A1.mp3",
+  S: "A/A2.mp3",
+  D: "A/A3.mp3",
+  F: "A/A4.mp3",
+  G: "A/A5.mp3",
+  H: "A/A6.mp3",
+  J: "A/A7.mp3",
+  K: "A/A8.mp3",
+  L: "A/A9.mp3",
+  Ñ: "A/A10.mp3",
 }
 
-// Physical Keyboard
+// Resolve and preload all supported sound files through Vite's asset pipeline.
+const audioAssets = import.meta.glob<string>(
+  "../../assets/audio/{A,AB1,AB2,B,C}/*.mp3",
+  { eager: true, query: "?url", import: "default" },
+)
+
+
+const soundBankStorageKey = "keyboardSoundBanks"
+
+// Checks that a stored value identifies an available sound bank.
+function isSoundBank(value: unknown): value is SoundBank {
+  return typeof value === "string" && Object.hasOwn(soundBankFiles, value)
+}
+
+function isSoundSelection(value: unknown): value is SoundSelection {
+  if (typeof value !== "string") return false
+
+  const [bank, filename, ...extraParts] = value.split("/")
+  return extraParts.length === 0
+    && isSoundBank(bank)
+    && soundBankFiles[bank].some((bankFilename) => bankFilename === filename)
+}
+
+// Reads and validates saved per-key selections, ignoring damaged or unknown entries.
+function getStoredSoundSelections(): Partial<Record<KeyboardKey, SoundSelection>> {
+  let savedSelections: string | null
+  try {
+    savedSelections = window.localStorage.getItem(soundBankStorageKey)
+  } catch (error) {
+    console.error(`Could not read localStorage "${soundBankStorageKey}".`, error)
+    return {}
+  }
+
+  if (!savedSelections) return {}
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(savedSelections)
+  } catch (error) {
+    console.error(`Could not parse localStorage "${soundBankStorageKey}".`, error)
+    return {}
+  }
+
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    console.error(`localStorage "${soundBankStorageKey}" must contain a JSON object.`)
+    return {}
+  }
+
+  const savedSelectionsByKey: Partial<Record<KeyboardKey, SoundSelection>> = {}
+  for (const key of keyMap) {
+    const selection = (parsed as Record<string, unknown>)[key]
+    if (selection === undefined) continue
+
+    if (isSoundSelection(selection)) {
+      savedSelectionsByKey[key] = selection
+    } else {
+      console.warn(`Ignoring invalid sound selection "${String(selection)}" for keyboard key ${key}.`)
+    }
+  }
+
+  return savedSelectionsByKey
+}
+
+// Reports "custom" when the keys are assigned from more than one sound bank.
+function getConfiguredSoundBank(): SoundBank | "custom" {
+  if (typeof window === "undefined") return "A"
+
+  const storedSelections = getStoredSoundSelections()
+  const configuredBanks = keyMap.map((key) => storedSelections[key]?.split("/")[0]
+    ?? defaultSoundSelections[key].split("/")[0])
+  const firstConfiguredBank = configuredBanks[0]
+
+  return firstConfiguredBank
+    && configuredBanks.every((bank) => bank === firstConfiguredBank)
+    && isSoundBank(firstConfiguredBank)
+    ? firstConfiguredBank
+    : "custom"
+}
+
+// Builds the sound selection for a key according to its index in the bank.
+function getSelectionForKey(bank: SoundBank, key: KeyboardKey): SoundSelection {
+  return `${bank}/${soundBankFiles[bank][keyMap.indexOf(key)]}` as SoundSelection
+}
+
+// Gets the Vite asset URL for a saved or generated sound selection.
+function getSoundUrl(selection: SoundSelection): string {
+  const assetPath = `../../assets/audio/${selection}`
+  const url = audioAssets[assetPath]
+
+  if (!url) {
+    throw new Error(`Keyboard sound asset not found: ${assetPath}`)
+  }
+
+  return url
+}
+
+// Browser key names, including the two aliases that can represent ñ.
 const physicalKeyMap: Record<string, KeyboardKey> = {
   a: "A",
   s: "S",
@@ -39,27 +140,23 @@ const physicalKeyMap: Record<string, KeyboardKey> = {
 
 
 /**
- * Custom hook for handling physical keyboard input and playing
- * the corresponding keyboard sounds.
-**/
+ * Handles physical keyboard input, playback, volume, and sound-bank selection.
+ *
+ * @returns The mapped keys, pressed-key state, volume controls, playback
+ * function, and the currently selected sound bank.
+ */
 export function useKeyboardControls() {
-  // List of currently pressed keyboard keys
   const [pressedKeys, setPressedKeys] = useState<KeyboardKey[]>([])
-
-  // Current volume level for keyboard sounds
   const [volume, setVolume] = useState(0.1)
+  const [selectedSoundBank, setSelectedSoundBank] = useState<SoundBank | "custom">(getConfiguredSoundBank)
 
-  // Track pressed keys without triggering unnecessary re-renders
+  // Refs keep event handlers current without duplicating state updates or audio elements.
   const pressedKeysRef = useRef(new Set<KeyboardKey>())
-
-  // Store audio elements associated with each keyboard key
   const audioByKeyRef = useRef(new Map<KeyboardKey, HTMLAudioElement>())
-
-  // Keep the latest volume value accessible to event handlers
   const volumeRef = useRef(0.1)
 
 
-  // Update the volume of all keyboard sounds
+  // Updates live playback volume while keeping event handlers synchronous.
   const changeVolume = useCallback((nextVolume: number) => {
     volumeRef.current = nextVolume
     setVolume(nextVolume)
@@ -69,8 +166,32 @@ export function useKeyboardControls() {
     })
   }, [])
 
+  // Applies one bank to every key and persists the complete mapping.
+  const changeSoundBank = useCallback((bank: SoundBank) => {
+    const selections: Partial<Record<KeyboardKey, SoundSelection>> = {}
+    for (const key of keyMap) {
+      selections[key] = getSelectionForKey(bank, key)
+    }
 
-  // Play the sound associated with a keyboard key
+    try {
+      window.localStorage.setItem(soundBankStorageKey, JSON.stringify(selections))
+    } catch (error) {
+      console.error(`Could not save keyboard sounds to localStorage "${soundBankStorageKey}".`, error)
+      return
+    }
+
+    for (const key of keyMap) {
+      const audio = audioByKeyRef.current.get(key)
+      if (!audio) continue
+
+      audio.src = getSoundUrl(getSelectionForKey(bank, key))
+      audio.load()
+    }
+    setSelectedSoundBank(bank)
+  }, [])
+
+
+  // Restarts the key's audio sample; a zero volume prevents playback.
   const playKey = useCallback((key: KeyboardKey) => {
     const audio = audioByKeyRef.current.get(key)
 
@@ -83,13 +204,15 @@ export function useKeyboardControls() {
   }, [])
 
 
-  // Initialize keyboard sounds and register global keyboard event listeners
+  // Create the audio pool once, then attach browser-level keyboard listeners.
   useEffect(() => {
     const audioByKey = new Map<KeyboardKey, HTMLAudioElement>()
+    const storedSoundSelections = getStoredSoundSelections()
 
-    // Create and configure an audio element for each mapped key
+    // Preload and configure one independent element for every mapped key.
     for (const key of keyMap) {
-      const audio = new Audio(keySounds[key])
+      const selection = storedSoundSelections[key] ?? defaultSoundSelections[key]
+      const audio = new Audio(getSoundUrl(selection))
       audio.preload = "auto"
       audio.volume = volumeRef.current
       audioByKey.set(key, audio)
@@ -97,7 +220,7 @@ export function useKeyboardControls() {
 
     audioByKeyRef.current = audioByKey
 
-    // Handle key presses and prevent repeated triggers while a key is held
+    // Ignore auto-repeat events while the same physical key remains held.
     const handleKeyDown = (event: KeyboardEvent) => {
       const mappedKey = physicalKeyMap[event.key.toLowerCase()]
 
@@ -108,7 +231,7 @@ export function useKeyboardControls() {
       playKey(mappedKey)
     }
 
-    // Handle key releases and update the list of pressed keys
+    // Remove released keys from both the ref set and React state.
     const handleKeyUp = (event: KeyboardEvent) => {
       const mappedKey = physicalKeyMap[event.key.toLowerCase()]
 
@@ -118,19 +241,19 @@ export function useKeyboardControls() {
       setPressedKeys((previous) => previous.filter((key) => key !== mappedKey))
     }
 
-    // Reset pressed keys when the browser window loses focus
+    // Blur cannot emit keyup events, so clear held-key state explicitly.
     const handleBlur = () => {
       pressedKeysRef.current.clear()
       setPressedKeys([])
     }
 
 
-    // Register keyboard and window focus event listeners
+    // Window listeners allow the hook to work anywhere in the interface.
     window.addEventListener("keydown", handleKeyDown)
     window.addEventListener("keyup", handleKeyUp)
     window.addEventListener("blur", handleBlur)
 
-    // Remove event listeners and release audio resources during cleanup
+    // Tear down listeners and audio resources when the hook unmounts.
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
       window.removeEventListener("keyup", handleKeyUp)
@@ -147,5 +270,7 @@ export function useKeyboardControls() {
     playKey,
     volume,
     changeVolume,
+    selectedSoundBank,
+    changeSoundBank,
   }
 }

@@ -1,5 +1,5 @@
 // Types
-import type { VolumeControlKeysProps } from "../types/voluemeControlKeysProps"
+import type { VolumeControlKeysProps } from "./types/volumeControlKeysProps"
 
 
 // Volume control keyboard keys

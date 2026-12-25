@@ -2,7 +2,7 @@
 import type { CSSProperties } from "react"
 
 // Types
-import type { KeyboardControlsProps } from "../types/keyboardControlsProps"
+import type { KeyboardControlsProps } from "./types/keyboardControlsProps"
 
 
 // Component Keyboard controlls

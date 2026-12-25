@@ -1,4 +1,4 @@
-import type { LegalPageType } from "../types/legalProps"
+import type { LegalPageType } from "../../legal/types/legalProps"
 
 export type GoCoreProps = {
   storageError: string

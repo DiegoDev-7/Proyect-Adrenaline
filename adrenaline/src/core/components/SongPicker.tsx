@@ -2,7 +2,7 @@
 import { useState } from "react"
 
 // Types
-import type { SongPickerProps } from "../types/songPickerProps"
+import type { SongPickerProps } from "./types/songPickerProps"
 
 
 // Song component

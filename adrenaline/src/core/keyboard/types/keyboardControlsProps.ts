@@ -1,5 +1,5 @@
 // Hooks
-import type { KeyboardKey } from "../hooks/useKeyboardControls"
+import type { KeyboardKey } from "../../hooks/types/useKeyboardControls.types"
 
 
 export type KeyboardControlsProps = {
